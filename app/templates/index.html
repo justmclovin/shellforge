@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShellForge Elite - Reverse Shell Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    
+    <div class="container">
+        <header>
+            <div class="skull">💀</div>
+            <h1>SHELLFORGE ELITE</h1>
+            <p class="tagline">Advanced Reverse Shell Generator</p>
+            <div class="warning">⚠️ FOR AUTHORIZED PENETRATION TESTING ONLY ⚠️</div>
+        </header>
+
+        <div class="main-grid">
+            <div class="config-panel">
+                <div class="panel-header">
+                    <span>⚙️ CONFIGURATION</span>
+                </div>
+                
+                <div class="form-group">
+                    <label>Shell Type</label>
+                    <select id="shell-type" class="input-field">
+                        <option value="bash">Bash</option>
+                        <option value="python">Python</option>
+                        <option value="php">PHP</option>
+                        <option value="powershell">PowerShell</option>
+                        <option value="perl">Perl</option>
+                        <option value="ruby">Ruby</option>
+                        <option value="netcat">Netcat</option>
+                        <option value="java">Java</option>
+                        <option value="nodejs">Node.js</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>LHOST (Attacker IP)</label>
+                    <input type="text" id="lhost" class="input-field" value="10.10.10.10" placeholder="10.10.10.10">
+                </div>
+
+                <div class="form-group">
+                    <label>LPORT (Listener Port)</label>
+                    <input type="text" id="lport" class="input-field" value="4444" placeholder="4444">
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="panel-header">
+                    <span>🔒 EVASION OPTIONS</span>
+                </div>
+
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="obfuscate">
+                        <span>Obfuscation</span>
+                    </label>
+                </div>
+
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="evasion">
+                        <span>AV Evasion</span>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>Encoding</label>
+                    <select id="encoding" class="input-field">
+                        <option value="">None</option>
+                        <option value="base64">Base64</option>
+                        <option value="url">URL Encode</option>
+                        <option value="hex">Hex</option>
+                        <option value="double_base64">Double Base64</option>
+                    </select>
+                </div>
+
+                <button id="generate-btn" class="btn-generate">
+                    <span>⚡ GENERATE PAYLOAD</span>
+                </button>
+            </div>
+
+            <div class="output-panel">
+                <div class="panel-header">
+                    <span>📡 PAYLOAD OUTPUT</span>
+                    <button id="copy-btn" class="btn-copy">📋 Copy</button>
+                </div>
+                <div class="code-output">
+                    <pre id="payload-output"><code>// Your payload will appear here...</code></pre>
+                </div>
+
+                <div class="detection-score">
+                    <div class="score-label">Detection Score:</div>
+                    <div class="score-bar">
+                        <div id="score-fill" class="score-fill"></div>
+                    </div>
+                    <div id="score-text" class="score-text">--</div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="panel-header">
+                    <span>🎯 LISTENER SETUP</span>
+                    <button id="copy-listener-btn" class="btn-copy">📋 Copy</button>
+                </div>
+                <div class="code-output">
+                    <pre id="listener-output"><code>nc -lvnp 4444</code></pre>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-icon">🔐</div>
+                        <div class="info-label">Obfuscated</div>
+                        <div id="status-obf" class="info-value">No</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🛡️</div>
+                        <div class="info-label">AV Evasion</div>
+                        <div id="status-av" class="info-value">No</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🔒</div>
+                        <div class="info-label">Encoded</div>
+                        <div id="status-enc" class="info-value">No</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Made with 💀 by justmclovin</p>
+            <p class="disclaimer">Use responsibly. Only on systems you own or have permission to test.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
